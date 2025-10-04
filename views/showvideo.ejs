@@ -1,0 +1,47 @@
+<% include ./partials/header.ejs %>
+
+<div class="w-full min-h-screen bg-zinc-900 text-white px-4 sm:px-6 md:px-10 py-6">
+  <h1 class="text-2xl font-bold mb-6">Your Videos</h1>
+
+  <!-- Video Grid -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+
+    <% user.videos.forEach(function(elem){ %>
+      <!-- Video Card -->
+      <div class="relative group bg-zinc-800 rounded-xl overflow-hidden shadow-md hover:shadow-xl transition duration-300 cursor-pointer">
+
+        <!-- Video -->
+        <div class="relative w-full h-80 bg-black flex items-center justify-center overflow-hidden rounded-xl">
+          <video 
+            class="video-player w-full h-full object-cover transition duration-300 group-hover:scale-105"
+            autoplay
+            muted
+            playsinline
+            preload="metadata"
+            loop
+            src="/images/uploads/<%= elem.video %>">
+          </video>
+
+          <!-- Overlay Play Button -->
+          <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+            <span class="px-4 py-2 bg-red-600 rounded-full font-medium text-white">▶</span>
+          </div>
+        </div>
+
+        <!-- Title -->
+        <div class="p-3">
+          <h3 class="text-sm sm:text-base font-semibold truncate"><%= elem.title %></h3>
+        </div>
+      </div>
+    <% }) %>
+
+  </div>
+</div>
+
+
+
+<% include ./partials/footer.ejs %>
+
+
+
+

@@ -1,0 +1,65 @@
+<% include ./partials/header.ejs %>
+
+<body class="min-h-screen flex items-center justify-center bg-gradient-to-r from-red-100 via-pink-100 to-red-200 p-4">
+  
+  <div class="w-full max-w-md bg-white/90 backdrop-blur-md shadow-2xl rounded-2xl p-8 border border-red-200">
+    
+    <!-- Heading -->
+    <h2 class="text-3xl font-bold text-center text-gray-800 mb-2">Welcome Back 👋</h2>
+    <p class="text-center text-sm text-gray-600 mb-6">Login to continue exploring</p>
+
+    <!-- Error message -->
+    <% if (error && error.length > 0) { %>
+      <div class="mb-4 p-4 rounded-lg bg-red-100 border border-red-300 text-red-700 shadow-sm">
+        <p class="font-medium"><%= error %></p>
+      </div>
+    <% } %>
+   
+    <!-- Form -->
+    <form action="/login" method="POST" class="space-y-5">
+      
+      <!-- Username -->
+      <div>
+        <label for="username" class="block text-sm font-medium text-gray-700">Username</label>
+        <input 
+          type="text" 
+          id="username" 
+          name="username" 
+          required
+          class="mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-400 focus:border-red-400 focus:outline-none transition shadow-sm"
+          placeholder="Enter your username"
+        >
+      </div>
+
+      <!-- Password -->
+      <div>
+        <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+        <input 
+          type="password" 
+          id="password" 
+          name="password" 
+          required
+          class="mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-400 focus:border-red-400 focus:outline-none transition shadow-sm"
+          placeholder="Enter your password"
+        >
+      </div>
+
+      <!-- Submit -->
+      <button 
+        type="submit" 
+        class="w-full bg-red-500 hover:bg-red-600 text-white font-semibold py-2.5 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+        Login
+      </button>
+    </form>
+
+    <!-- Extra links -->
+    <p class="text-sm text-center text-gray-600 mt-6">
+      Don’t have an account? 
+      <a href="/register" class="text-red-500 font-semibold hover:underline">Register</a>
+    </p>
+  </div>
+</body>
+
+
+
+<% include ./partials/footer.ejs %>

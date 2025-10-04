@@ -1,0 +1,60 @@
+<% include ./partials/header.ejs %>
+
+<div class="w-full min-h-screen bg-zinc-900 text-white px-4 sm:px-6 md:px-10 py-8">
+  <h1 class="text-3xl font-bold mb-8">Saved Posts</h1>
+
+  <% if (savedPosts && savedPosts.length > 0) { %>
+    <!-- Saved Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+
+      <% savedPosts.forEach(function(post){ %>
+        <!-- Card -->
+        <div class="bg-zinc-800 rounded-xl overflow-hidden shadow-md hover:shadow-xl transition duration-300 group">
+
+          <!-- Post Image -->
+          <% if (post.image) { %>
+            <div class="relative w-full h-64 bg-zinc-700">
+              <img src="/images/uploads/<%= post.image %>" 
+                   alt="Saved Image" 
+                   class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+            </div>
+            
+          <% } %>
+
+          <!-- Post Video -->
+          <% if (post.video) { %>
+            <div class="relative w-full h-96 bg-black flex items-center justify-center">
+              <video class="w-full h-full object-cover rounded-md"
+                     muted loop playsinline preload="auto" controls>
+                <source src="/images/uploads/<%= post.video %>" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+              <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300 bg-black/40">
+                <span class="px-4 py-2 bg-red-600 rounded-full font-medium shadow-md">▶</span>
+              </div>
+            </div>
+          <% } %>
+
+          <!-- Title & Save Icon -->
+          <div class="flex items-center justify-between px-4 py-3">
+            <h3 class="text-sm sm:text-base font-semibold truncate"><%= post.title %></h3>
+            <a href="/delete/post/<%= post.id %>">
+             <button><i class="ri-delete-bin-line"></i></button>
+            </a>
+          </div>
+        </div>
+      <% }) %>
+
+    </div>
+  <% } else { %>
+    <!-- Empty State -->
+    <div class="flex flex-col items-center justify-center mt-20">
+      <i class="ri-bookmark-line text-6xl text-zinc-600 mb-4"></i>
+      <h2 class="text-xl font-semibold text-zinc-400">No saved posts yet</h2>
+      <p class="text-zinc-500 mt-2">Start saving posts and they’ll appear here.</p>
+    </div>
+  <% } %>
+</div>
+
+<% include ./partials/footer.ejs %>
+
