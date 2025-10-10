@@ -1,3 +1,12 @@
+
+require("dotenv").config(); // .env load karega
+const mongoose = require("mongoose");
+
+mongoose
+  .connect(process.env.MONGO_URI)
+  .then(() => console.log("✅ MongoDB Atlas connected successfully"))
+  .catch((err) => console.log("❌ MongoDB connection error:", err));
+
 var createError = require('http-errors');
 var express = require('express');
 var path = require('path');
