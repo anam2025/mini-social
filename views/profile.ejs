@@ -9,12 +9,12 @@
 
   <!-- Profile Details -->
   <div class="profdets flex flex-col items-center mt-10 px-4 sm:px-6 md:px-8">
-    
+
     <!-- Profile Image + Upload Button -->
     <div class="relative group">
       <div class="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 bg-zinc-200 rounded-full overflow-hidden ring-4 ring-zinc-600 shadow-lg flex items-center justify-center">
         <% if (user.profileImage) { %>
-          <img class="w-full h-full object-cover" src="/images/uploads/<%= user.profileImage %>" alt="">
+          <img class="w-full h-full object-cover" src="/images/uploads/<%= user.profileImage %>" alt="Profile Image">
         <% } else { %>
           <i class="ri-user-3-fill text-4xl text-zinc-500"></i>
         <% } %>
@@ -26,50 +26,50 @@
     </div>
 
     <!-- Name + Username -->
-    <h1 class="text-2xl sm:text-3xl font-bold mt-5 tracking-wide"><%= user.name %></h1>
-    <h3 class="text-sm sm:text-md text-zinc-300">@<%= user.username %></h3>
+    <h1 class="text-2xl sm:text-3xl font-bold mt-5 tracking-wide text-center"><%= user.name %></h1>
+    <h3 class="text-sm sm:text-md text-zinc-300 text-center">@<%= user.username %></h3>
 
     <!-- Buttons -->
-    <div class="flex gap-4 mt-5">
-      <a href="/edit" class="px-5 sm:px-7 py-2 bg-zinc-900 hover:bg-zinc-800 rounded-full text-xs sm:text-sm font-semibold shadow-md transition">Edit Profile</a>
-      <a href="/add" class="px-7 sm:px-10 py-2 bg-red-600 hover:bg-red-700 text-xs sm:text-sm font-semibold rounded-full shadow-md transition">+ Add New Post</a>
-      <a href="/addvideo" class="px-7 sm:px-10 py-2 bg-blue-600 hover:bg-blue-700 text-xs sm:text-sm font-semibold rounded-full shadow-md transition">+ Add Video</a>
+    <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-5 w-full justify-center">
+     
+      <a href="/add" class="px-7 sm:px-10 py-2 bg-red-600 hover:bg-red-700 text-xs sm:text-sm font-semibold rounded-full shadow-md transition text-center">+ Add New Post</a>
+      <a href="/addvideo" class="px-7 sm:px-10 py-2 bg-blue-600 hover:bg-blue-700 text-xs sm:text-sm font-semibold rounded-full shadow-md transition text-center">+ Add Video</a>
     </div>
   </div>
 
-  <!-- Uploaded Cards (Only show if data exists) -->
+  <!-- Uploaded Cards -->
   <div class="px-4 sm:px-6 md:px-10 mt-14">
 
     <% if ((user.posts && user.posts.length > 0) || (user.videos && user.videos.length > 0)) { %>
-      <div class="cards grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 md:gap-10">
+      <div class="cards grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 md:gap-10">
 
         <!-- Posts Card -->
         <% if (user.posts && user.posts.length > 0) { %>
-          <div class="w-full bg-zinc-900 rounded-xl shadow-lg hover:shadow-xl transition p-4">
-            <div class="w-full h-36 sm:h-40 md:h-44 bg-zinc-200 rounded-lg overflow-hidden">
+          <div class="w-full bg-zinc-900 rounded-xl shadow-lg hover:shadow-xl transition p-4 flex flex-col">
+            <div class="w-full h-40 sm:h-48 md:h-52 bg-zinc-200 rounded-lg overflow-hidden">
               <img class="w-full h-full object-cover" src="/images/uploads/<%= user.posts[0].image %>" alt="Post Preview">
             </div>
-            <a href="/show/posts" class="inline-block text-base sm:text-lg font-semibold mt-4 hover:text-red-400 transition">Your Uploaded Posts</a>
-            <h5 class="text-xs sm:text-sm font-medium text-zinc-400"><%= user.posts.length %> posts</h5>
+            <a href="/show/posts" class="mt-4 text-base sm:text-lg font-semibold hover:text-red-400 transition">Your Uploaded Posts</a>
+            <h5 class="text-xs sm:text-sm font-medium text-zinc-400 mt-1"><%= user.posts.length %> posts</h5>
           </div>
         <% } %>
 
         <!-- Videos Card -->
         <% if (user.videos && user.videos.length > 0) { %>
-          <div class="w-full bg-zinc-900 rounded-xl shadow-lg hover:shadow-xl transition p-4">
-            <div class="w-full h-36 sm:h-40 md:h-44 bg-black rounded-lg overflow-hidden flex items-center justify-center">
+          <div class="w-full bg-zinc-900 rounded-xl shadow-lg hover:shadow-xl transition p-4 flex flex-col">
+            <div class="w-full h-40 sm:h-48 md:h-52 bg-black rounded-lg overflow-hidden flex items-center justify-center">
               <video class="w-full h-full object-cover" controls>
                 <source src="/videos/uploads/<%= user.videos[0].video %>" type="video/mp4">
               </video>
             </div>
-            <a href="/show/videos" class="inline-block text-base sm:text-lg font-semibold mt-4 hover:text-blue-400 transition">Your Uploaded Videos</a>
-            <h5 class="text-xs sm:text-sm font-medium text-zinc-400"><%= user.videos.length %> videos</h5>
+            <a href="/show/videos" class="mt-4 text-base sm:text-lg font-semibold hover:text-blue-400 transition">Your Uploaded Videos</a>
+            <h5 class="text-xs sm:text-sm font-medium text-zinc-400 mt-1"><%= user.videos.length %> videos</h5>
           </div>
         <% } %>
 
       </div>
     <% } else { %>
-      <!-- Empty State for New User -->
+      <!-- Empty State -->
       <div class="text-center py-20 text-zinc-400">
         <i class="ri-image-add-line text-6xl mb-4"></i>
         <h2 class="text-xl font-semibold">No uploads yet</h2>
@@ -81,15 +81,16 @@
 </div>
 
 <script>
-document.querySelector("#uploadicon").addEventListener("click",function(){
-  document.querySelector("#uploadform input").click();
-})
-document.querySelector("#uploadform input").addEventListener("change",function(){
+  document.querySelector("#uploadicon").addEventListener("click",function(){
+    document.querySelector("#uploadform input").click();
+  });
+  document.querySelector("#uploadform input").addEventListener("change",function(){
     document.querySelector("#uploadform").submit();
-})
+  });
 </script>
 
 <% include ./partials/footer.ejs %>
+
 
 
 

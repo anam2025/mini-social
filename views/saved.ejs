@@ -1,7 +1,7 @@
 <% include ./partials/header.ejs %>
 
 <div class="w-full min-h-screen bg-zinc-900 text-white px-4 sm:px-6 md:px-10 py-8">
-  <h1 class="text-3xl font-bold mb-8">Saved Posts</h1>
+  <h1 class="text-3xl font-bold mb-8 text-center sm:text-left">Saved Posts</h1>
 
   <% if (savedPosts && savedPosts.length > 0) { %>
     <!-- Saved Grid -->
@@ -9,23 +9,21 @@
 
       <% savedPosts.forEach(function(post){ %>
         <!-- Card -->
-        <div class="bg-zinc-800 rounded-xl overflow-hidden shadow-md hover:shadow-xl transition duration-300 group">
+        <div class="bg-zinc-800 rounded-xl overflow-hidden shadow-md hover:shadow-xl transition duration-300 group flex flex-col">
 
           <!-- Post Image -->
           <% if (post.image) { %>
-            <div class="relative w-full h-64 bg-zinc-700">
+            <div class="relative w-full h-64 sm:h-60 md:h-56 lg:h-64 bg-zinc-700 rounded-t-xl overflow-hidden">
               <img src="/images/uploads/<%= post.image %>" 
                    alt="Saved Image" 
                    class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
             </div>
-            
           <% } %>
 
           <!-- Post Video -->
           <% if (post.video) { %>
-            <div class="relative w-full h-96 bg-black flex items-center justify-center">
-              <video class="w-full h-full object-cover rounded-md"
-                     muted loop playsinline preload="auto" controls>
+            <div class="relative w-full h-64 sm:h-60 md:h-56 lg:h-64 bg-black rounded-t-xl flex items-center justify-center overflow-hidden">
+              <video class="w-full h-full object-cover" muted loop playsinline preload="auto" controls>
                 <source src="/images/uploads/<%= post.video %>" type="video/mp4">
                 Your browser does not support the video tag.
               </video>
@@ -35,20 +33,21 @@
             </div>
           <% } %>
 
-          <!-- Title & Save Icon -->
+          <!-- Title & Delete Icon -->
           <div class="flex items-center justify-between px-4 py-3">
             <h3 class="text-sm sm:text-base font-semibold truncate"><%= post.title %></h3>
-            <a href="/delete/post/<%= post.id %>">
-             <button><i class="ri-delete-bin-line"></i></button>
+            <a href="/delete/post/<%= post.id %>" class="text-red-500 hover:text-red-600 transition">
+              <i class="ri-delete-bin-line text-lg"></i>
             </a>
           </div>
+
         </div>
       <% }) %>
 
     </div>
   <% } else { %>
     <!-- Empty State -->
-    <div class="flex flex-col items-center justify-center mt-20">
+    <div class="flex flex-col items-center justify-center mt-20 text-center">
       <i class="ri-bookmark-line text-6xl text-zinc-600 mb-4"></i>
       <h2 class="text-xl font-semibold text-zinc-400">No saved posts yet</h2>
       <p class="text-zinc-500 mt-2">Start saving posts and they’ll appear here.</p>
@@ -57,4 +56,5 @@
 </div>
 
 <% include ./partials/footer.ejs %>
+
 
