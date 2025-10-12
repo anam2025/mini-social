@@ -1,1 +1,30 @@
-ok
+
+<body class="min-h-screen bg-gradient-to-r from-red-100 via-pink-100 to-red-200 flex items-center justify-center p-4">
+ <div class="w-full h-full bg-zinc-700 flex items-center justify-center text-white px-4 sm:px-6 md:px-10 py-10
+
+  <!-- Warning Icon -->
+  <i class="ri-error-warning-line text-8xl sm:text-9xl text-red-500 mb-6"></i>
+
+  <!-- Main Message -->
+  <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 text-center text-red-400">
+    User not found
+  </h1>
+
+  <!-- Sub Message -->
+  <p class="text-zinc-300 text-sm sm:text-base md:text-lg text-center mb-6">
+    The username you entered does not exist. Please check and try again.
+  </p>
+
+  <!-- Retry Button -->
+  <form action="/profile" method="get">
+    <button type="submit" class="px-6 py-3 bg-red-600 hover:bg-red-700 rounded-lg shadow-md text-white font-semibold text-sm sm:text-base transition duration-300">
+      Retry Search
+    </button>
+  </form>
+
+ </div>
+</body>
+<% include ./partials/footer.ejs %>
+
+
+
