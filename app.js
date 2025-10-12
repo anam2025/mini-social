@@ -7,6 +7,8 @@ mongoose
   .then(() => console.log("✅ MongoDB Atlas connected successfully"))
   .catch((err) => console.log("❌ MongoDB connection error:", err));
 
+  console.log("Mongo URI:", process.env.MONGO_URI);
+
 var createError = require('http-errors');
 var express = require('express');
 var path = require('path');
@@ -63,5 +65,8 @@ app.use(function(err, req, res, next) {
   res.status(err.status || 500);
   res.render('error');
 });
+
+const port = process.env.PORT || 3000;
+app.listen(port, () => console.log(`✅ Server running on port ${port}`));
 
 module.exports = app;
